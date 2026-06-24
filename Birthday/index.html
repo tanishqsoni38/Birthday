@@ -1,0 +1,487 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xml:lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HBD love</title>
+    <link type="text/css" rel="stylesheet" href="file/default.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <script type="text/javascript" src="file/jquery.min.js"></script>
+    <script type="text/javascript" src="file/jscex.min.js"></script>
+    <script type="text/javascript" src="file/jscex-parser.js"></script>
+    <script type="text/javascript" src="file/jscex-jit.js"></script>
+    <script type="text/javascript" src="file/jscex-builderbase.min.js"></script>
+    <script type="text/javascript" src="file/jscex-async.min.js"></script>
+    <script type="text/javascript" src="file/jscex-async-powerpack.min.js"></script>
+    <script type="text/javascript" src="file/function.js" charset="utf-8"></script>
+    <script type="text/javascript" src="file/love.js" charset="utf-8"></script>
+    <script>
+        function playAudio() {
+            var audio = document.getElementById("myAudio");
+            audio.play();
+        }
+    </script>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    <!-- ORIGINAL HEART TREE SECTION -->
+    <div id="main">
+        <div id="error"><a href="http://www.google.cn/chrome">Chrome</a></div>
+        <audio autoplay="autoplay" loop="loop" height="100" width="100" id="myAudio">
+            <source src="sound.mp3" type="audio/mp3" />
+            <embed loop="true" height="100" width="100" src="sound.mp3" />
+        </audio>
+        <div id="wrap">
+            <div id="text">
+                <div id="code">
+                    <span class="say">Hiee Kiana 🌸</span><br>
+                    <span class="say">Happy Birthday 🎈</span><br>
+                    <span class="say">May God keep you happy, always 🍀</span><br>
+                    <span class="say">You deserve every beautiful thing this world has to offer 🦋</span><br>
+                    <span class="say">Wishing you a day as lovely as you are ✨</span><br>
+                    <span class="say">You are so loved, more than words ever really say 💕</span><br>
+                    <span class="say">Here's to you, and the beautiful soul you are 🥂</span><br>
+                </div>
+            </div>
+            <div id="clock-box">
+                <span id="clock">577 days 0 hours 0 minutes 0 seconds</span>
+            </div>
+            <canvas id="canvas" width="1100" height="680"></canvas>
+        </div>
+    </div>
+
+    <!-- STACKED CARD DECK PHOTO GALLERY -->
+    <div id="gallery-section">
+        <div class="gallery-header">
+            <h2 class="gallery-title">Happy Birthday Kiana</h2>
+            <div class="elegant-divider">
+                <div class="line"></div>
+                <span class="diamond">✧</span>
+                <div class="line"></div>
+            </div>
+        </div>
+        <div class="card-stack-wrapper">
+            <div class="card-stack" id="cardStack"></div>
+            <div class="card-nav">
+                <button class="nav-btn" id="prevBtn" aria-label="Previous">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="nav-dots" id="navDots"></div>
+                <button class="nav-btn" id="nextBtn" aria-label="Next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+        <div class="gallery-footer">
+            <p class="footer-msg">~ by tanishq<span class="heart-pulse"></span></p>
+        </div>
+    </div>
+
+    <style>
+        #gallery-section {
+            position: relative;
+            background: #000;
+            min-height: 100vh;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px 20px 90px;
+            overflow: hidden;
+            opacity: 0;
+            transition: opacity 1.2s ease;
+        }
+        #gallery-section.gallery-visible {
+            display: flex;
+        }
+        #gallery-section.gallery-fade-in {
+            opacity: 1;
+        }
+        #gallery-section::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px; height: 800px;
+            background: radial-gradient(ellipse at center, rgba(200,0,90,0.13) 0%, rgba(120,0,70,0.07) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hearts-bg { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; overflow: hidden; }
+        .float-heart { position: absolute; bottom: -40px; opacity: 0; animation: floatUp linear infinite; }
+        @keyframes floatUp {
+            0%   { transform: translateY(0) scale(0.8) rotate(-10deg); opacity: 0; }
+            10%  { opacity: 0.55; }
+            90%  { opacity: 0.25; }
+            100% { transform: translateY(-110vh) scale(1.2) rotate(15deg); opacity: 0; }
+        }
+        .gallery-header { position: relative; z-index: 2; text-align: center; margin-bottom: 60px; }
+        .gallery-title {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: clamp(2.4rem, 6vw, 4rem);
+            font-weight: 400;
+            margin: 0;
+            background: linear-gradient(to right, #e8b2c1, #ffffff, #e8b2c1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 1.5px;
+            opacity: 0.95;
+        }
+        .elegant-divider {
+            display: flex; align-items: center; justify-content: center; gap: 16px;
+            margin: 20px 0 22px;
+        }
+        .elegant-divider .line {
+            width: 80px; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232,178,193,0.5), transparent);
+        }
+        .elegant-divider .diamond {
+            color: rgba(232,178,193,0.6);
+            font-size: 14px;
+        }
+        .gallery-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            letter-spacing: 5px;
+            font-weight: 300;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        .card-stack-wrapper { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; }
+        .card-stack { position: relative; width: 530px; height: 700px; margin-bottom: 56px; }
+        .photo-card {
+            position: absolute; top: 0; left: 0; width: 530px; height: 700px;
+            border-radius: 20px;
+            background: linear-gradient(150deg, #18081f 0%, #0b0412 55%, #140820 100%);
+            border: 1px solid rgba(255,105,180,0.12);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.75), 0 3px 10px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.04);
+            display: flex; flex-direction: column; align-items: center;
+            padding: 20px 16px 14px; box-sizing: border-box;
+            transform-origin: center bottom;
+            will-change: transform, opacity;
+            cursor: pointer; overflow: hidden;
+            transition: transform 0.46s cubic-bezier(0.4,0,0.2,1), opacity 0.46s cubic-bezier(0.4,0,0.2,1), box-shadow 0.22s ease;
+        }
+        .photo-card::before {
+            content: ''; position: absolute; inset: 0; border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 50%, rgba(255,105,180,0.03) 100%);
+            pointer-events: none; z-index: 0;
+        }
+        .card-badge-left, .card-badge-right { position: absolute; top: 15px; font-size: 18px; opacity: 0.72; z-index: 2; }
+        .card-badge-left  { left: 16px; }
+        .card-badge-right { right: 16px; }
+        .card-label { font-family: 'Dancing Script', cursive; font-size: 24px; color: rgba(255,168,204,0.92); margin-bottom: 12px; letter-spacing: 0.4px; text-shadow: 0 0 14px rgba(255,100,160,0.45); position: relative; z-index: 1; }
+        .card-photo-frame {
+            width: 494px; height: 560px; border-radius: 12px; overflow: hidden;
+            border: 1.5px solid rgba(255,105,180,0.22);
+            box-shadow: 0 6px 24px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.03), inset 0 0 16px rgba(0,0,0,0.35);
+            position: relative; flex-shrink: 0; z-index: 1;
+            background: transparent;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .card-photo-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center center; display: block; transition: transform 0.5s ease; background: transparent; }
+        .card-photo-frame::after {
+            content: ''; position: absolute; top: -100%; left: -55%; width: 38%; height: 300%;
+            background: linear-gradient(108deg, transparent 38%, rgba(255,255,255,0.09) 50%, transparent 62%);
+            animation: photoShine 5s ease-in-out infinite; pointer-events: none;
+        }
+        @keyframes photoShine { 0% { transform: translateX(0); } 35% { transform: translateX(650px); } 100% { transform: translateX(650px); } }
+        .card-divider { width: 55px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,105,180,0.45), transparent); margin: 12px auto 0; z-index: 1; }
+        .card-caption { font-family: 'Playfair Display', serif; font-size: 12.5px; font-style: italic; color: rgba(255,195,215,0.6); margin-top: 10px; text-align: center; line-height: 1.55; position: relative; z-index: 1; }
+
+        /* Stack positions */
+        .photo-card[data-pos="0"] { transform: rotate(-6deg) translateY(0px) translateX(0px) scale(1); opacity: 1; z-index: 10; box-shadow: 0 22px 65px rgba(0,0,0,0.82), 0 8px 28px rgba(200,0,90,0.18), inset 0 1px 0 rgba(255,255,255,0.06); }
+        .photo-card[data-pos="1"] { transform: rotate(-6deg) translateY(13px) translateX(-11px) scale(0.965); opacity: 0.76; z-index: 9; }
+        .photo-card[data-pos="2"] { transform: rotate(-6deg) translateY(26px) translateX(-22px) scale(0.93); opacity: 0.50; z-index: 8; }
+        .photo-card[data-pos="3"] { transform: rotate(-6deg) translateY(39px) translateX(-33px) scale(0.895); opacity: 0.28; z-index: 7; }
+        .photo-card[data-pos="hidden"] { transform: rotate(-6deg) translateY(52px) translateX(-44px) scale(0.86); opacity: 0; z-index: 6; pointer-events: none; }
+
+        /* Idle float */
+        .photo-card[data-pos="0"].idle-float { animation: idleFloat 3.6s ease-in-out infinite; }
+        @keyframes idleFloat {
+            0%   { transform: rotate(-6deg) translateY(0px)  scale(1); }
+            50%  { transform: rotate(-6deg) translateY(-6px) scale(1); }
+            100% { transform: rotate(-6deg) translateY(0px)  scale(1); }
+        }
+
+        /* Exit animations */
+        .photo-card.card-exit     { animation: cardExit    0.46s cubic-bezier(0.4,0,1,1)   forwards !important; transition: none !important; }
+        .photo-card.card-exit-rev { animation: cardExitRev 0.44s cubic-bezier(0.4,0,1,1)   forwards !important; transition: none !important; }
+        @keyframes cardExit    { 0% { transform: rotate(-6deg) translateY(0px)    scale(1);    opacity: 1; } 100% { transform: rotate(-4deg) translateY(110px)  scale(0.88); opacity: 0; } }
+        @keyframes cardExitRev { 0% { transform: rotate(-6deg) translateY(0px)    scale(1);    opacity: 1; } 100% { transform: rotate(-6deg) translateY(-70px) scale(0.93); opacity: 0; } }
+
+        /* Enter animations */
+        .photo-card.card-enter-back  { animation: enterBack  0.38s ease-out 0.1s forwards !important; transition: none !important; }
+        .photo-card.card-enter-front { animation: enterFront 0.46s cubic-bezier(0,0,0.2,1)  forwards !important; transition: none !important; }
+        @keyframes enterBack  { 0% { transform: rotate(-6deg) translateY(68px)  translateX(-52px) scale(0.83); opacity: 0; } 100% { transform: rotate(-6deg) translateY(39px)  translateX(-33px) scale(0.895); opacity: 0.28; } }
+        @keyframes enterFront { 0% { transform: rotate(-6deg) translateY(-85px) scale(0.91); opacity: 0; } 100% { transform: rotate(-6deg) translateY(0px)   scale(1);    opacity: 1; } }
+
+        /* Hover lift */
+        .photo-card[data-pos="0"]:hover { transform: rotate(-6deg) translateY(-7px) scale(1.01) !important; box-shadow: 0 30px 75px rgba(0,0,0,0.88), 0 12px 34px rgba(220,0,100,0.24), inset 0 1px 0 rgba(255,255,255,0.08) !important; animation-play-state: paused !important; }
+        .photo-card[data-pos="0"]:hover .card-photo-frame img { transform: scale(1.045); }
+
+        /* Nav */
+        .card-nav { display: none; align-items: center; gap: 22px; }
+        .nav-btn { width: 50px; height: 50px; border-radius: 50%; border: 1.5px solid rgba(255,105,180,0.32); background: rgba(255,255,255,0.04); color: rgba(255,155,195,0.9); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.22s ease; backdrop-filter: blur(6px); outline: none; }
+        .nav-btn svg { width: 20px; height: 20px; }
+        .nav-btn:hover { background: rgba(255,105,180,0.14); border-color: rgba(255,105,180,0.68); color: #fff; transform: scale(1.12); box-shadow: 0 0 18px rgba(255,105,180,0.28); }
+        .nav-btn:active { transform: scale(0.94); }
+        .nav-dots { display: flex; gap: 9px; }
+        .nav-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.18); border: none; cursor: pointer; transition: all 0.3s ease; padding: 0; outline: none; }
+        .nav-dot.active { background: rgba(255,105,180,0.92); transform: scale(1.35); box-shadow: 0 0 10px rgba(255,105,180,0.55); }
+        .gallery-footer { position: relative; z-index: 2; margin-top: 54px; text-align: center; }
+        .footer-msg { font-family: 'Playfair Display', serif; font-style: italic; font-size: 16px; color: rgba(255,255,255,0.6); margin: 0; letter-spacing: 1px; }
+        .heart-pulse { display: inline-block; animation: heartbeat 1.4s ease-in-out infinite; }
+
+        @media (max-width: 600px) {
+            .card-stack { width: 360px; height: 530px; }
+            .photo-card { width: 360px; height: 530px; padding: 16px 12px 12px; }
+            .card-photo-frame { width: 336px; height: 400px; }
+            .gallery-title { font-size: 1.9rem; }
+        }
+    </style>
+
+    <script>
+    (function() {
+        var photos = [
+            { src: 'photos/1.png', label: 'Mera Pyaara Baacha \u2B50', caption: 'Even as a tiny girl, you were\nalready the most magical \u2728', badgeL: '\uD83C\uDF80', badgeR: '\uD83C\uDF82' },
+            { src: 'photos/2.png', label: 'My Only \uD83C\uDF38', caption: 'Dancing through life like\nnobody is watching \uD83D\uDC83', badgeL: '\uD83C\uDF3C', badgeR: '\u2728' },
+            { src: 'photos/3.png', label: 'My Mine \uD83C\uDF3A', caption: 'Beautiful as the flowers\nthat surround you \uD83C\uDF38', badgeL: '\uD83C\uDF3A', badgeR: '\uD83D\uDC95' },
+            { src: 'photos/4.png', label: 'My Pretty Girl \uD83D\uDCAB', caption: 'You light up every room\nyou walk into \uD83C\uDF1F', badgeL: '\uD83D\uDC99', badgeR: '\uD83C\uDF82' }
+        ];
+
+        var total = photos.length, currentIdx = 0, isAnimating = false, autoTimer = null, idleTimer = null;
+        var stackEl = document.getElementById('cardStack');
+        var dotsWrap = document.getElementById('navDots');
+        var prevBtn = document.getElementById('prevBtn');
+        var nextBtn = document.getElementById('nextBtn');
+
+        var dots = [];
+        for (var i = 0; i < total; i++) {
+            var d = document.createElement('button');
+            d.className = 'nav-dot' + (i === 0 ? ' active' : '');
+            d.setAttribute('aria-label', 'Photo ' + (i + 1));
+            d.setAttribute('data-idx', String(i));
+            dotsWrap.appendChild(d);
+            dots.push(d);
+            d.addEventListener('click', (function(idx) { return function() { resetAutoAdvance(); goTo(idx); }; })(i));
+        }
+
+        var cardEls = [];
+        for (var k = 0; k < total; k++) {
+            var card = document.createElement('div');
+            card.className = 'photo-card';
+            card.setAttribute('data-pos', k < 4 ? String(k) : 'hidden');
+            card.innerHTML = buildCardHTML((currentIdx + k) % total);
+            stackEl.appendChild(card);
+            cardEls.push(card);
+        }
+
+        scheduleIdleFloat();
+
+        function buildCardHTML(pIdx) {
+            var p = photos[pIdx];
+            return '<span class="card-badge-left">' + p.badgeL + '</span>'
+                 + '<span class="card-badge-right">' + p.badgeR + '</span>'
+                 + '<div class="card-label">' + p.label + '</div>'
+                 + '<div class="card-photo-frame"><img src="' + p.src + '" alt="' + p.label + '"></div>'
+                 + '<div class="card-divider"></div>'
+                 + '<div class="card-caption">' + p.caption.replace('\n', '<br>') + '</div>';
+        }
+
+        function getCardAtPos(pos) {
+            for (var i = 0; i < cardEls.length; i++) {
+                if (cardEls[i].getAttribute('data-pos') === pos) return cardEls[i];
+            }
+            return null;
+        }
+
+        function updateDots() {
+            dots.forEach(function(d, i) { d.classList.toggle('active', i === currentIdx); });
+        }
+
+        function scheduleIdleFloat() {
+            clearTimeout(idleTimer);
+            idleTimer = setTimeout(function() {
+                var f = getCardAtPos('0');
+                if (f) f.classList.add('idle-float');
+            }, 700);
+        }
+
+        function cancelIdleFloat() {
+            clearTimeout(idleTimer);
+            cardEls.forEach(function(c) { c.classList.remove('idle-float'); });
+        }
+
+        function advance() {
+            if (isAnimating) return;
+            isAnimating = true;
+            cancelIdleFloat();
+            var front = getCardAtPos('0');
+            front.classList.add('card-exit');
+            setTimeout(function() {
+                front.classList.remove('card-exit');
+                currentIdx = (currentIdx + 1) % total;
+                front.innerHTML = buildCardHTML((currentIdx + 3) % total);
+                cardEls.forEach(function(c) {
+                    var p = c.getAttribute('data-pos');
+                    if (p === '0') c.setAttribute('data-pos', '3');
+                    else if (p === '1') c.setAttribute('data-pos', '0');
+                    else if (p === '2') c.setAttribute('data-pos', '1');
+                    else if (p === '3') c.setAttribute('data-pos', '2');
+                });
+                front.classList.add('card-enter-back');
+                setTimeout(function() { front.classList.remove('card-enter-back'); }, 500);
+                updateDots();
+                isAnimating = false;
+                scheduleIdleFloat();
+            }, 460);
+        }
+
+        function reverse() {
+            if (isAnimating) return;
+            isAnimating = true;
+            cancelIdleFloat();
+            var front = getCardAtPos('0');
+            front.classList.add('card-exit-rev');
+            setTimeout(function() {
+                front.classList.remove('card-exit-rev');
+                currentIdx = (currentIdx - 1 + total) % total;
+                var backCard = getCardAtPos('3') || front;
+                backCard.innerHTML = buildCardHTML(currentIdx);
+                cardEls.forEach(function(c) {
+                    var p = c.getAttribute('data-pos');
+                    if (p === '0') c.setAttribute('data-pos', '1');
+                    else if (p === '1') c.setAttribute('data-pos', '2');
+                    else if (p === '2') c.setAttribute('data-pos', '3');
+                    else if (p === '3') c.setAttribute('data-pos', '0');
+                });
+                backCard.classList.add('card-enter-front');
+                setTimeout(function() { backCard.classList.remove('card-enter-front'); }, 500);
+                updateDots();
+                isAnimating = false;
+                scheduleIdleFloat();
+            }, 450);
+        }
+
+        function goTo(targetIdx) {
+            if (targetIdx === currentIdx || isAnimating) return;
+            var steps = (targetIdx - currentIdx + total) % total, done = 0;
+            function doStep() { if (done < steps) { advance(); done++; setTimeout(doStep, 520); } }
+            doStep();
+        }
+
+        nextBtn.addEventListener('click', function() { resetAutoAdvance(); advance(); });
+        prevBtn.addEventListener('click', function() { resetAutoAdvance(); reverse(); });
+        stackEl.addEventListener('click', function(e) {
+            var card = e.target.closest ? e.target.closest('.photo-card') : null;
+            if (card && card.getAttribute('data-pos') === '0') { resetAutoAdvance(); advance(); }
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { resetAutoAdvance(); advance(); }
+            else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { resetAutoAdvance(); reverse(); }
+        });
+
+        function resetAutoAdvance() { clearInterval(autoTimer); autoTimer = setInterval(advance, 5000); }
+        resetAutoAdvance();
+
+        (function() {
+            var bg = document.getElementById('heartsBg');
+            var syms = ['\u2764\uFE0F','\uD83D\uDC96','\uD83D\uDC95','\uD83D\uDC9E','\uD83D\uDC97','\uD83C\uDF38','\u2728','\uD83D\uDCAB','\uD83C\uDF80','\uD83C\uDF39'];
+            function spawn() {
+                var el = document.createElement('span');
+                el.className = 'float-heart';
+                el.textContent = syms[Math.floor(Math.random() * syms.length)];
+                el.style.left = (Math.random() * 100) + '%';
+                el.style.fontSize = (11 + Math.random() * 14) + 'px';
+                var dur = 9 + Math.random() * 10;
+                el.style.animationDuration = dur + 's';
+                el.style.animationDelay = (Math.random() * 3) + 's';
+                bg.appendChild(el);
+                setTimeout(function() { if (el.parentNode) el.parentNode.removeChild(el); }, (dur + 4) * 1000);
+            }
+            for (var i = 0; i < 20; i++) (function(d) { setTimeout(spawn, d); })(i * 500);
+            setInterval(spawn, 1100);
+        })();
+    })();
+    </script>
+
+    <!-- ORIGINAL TREE ANIMATION SCRIPT -->
+    <script>
+    (function() {
+        var canvas = $('#canvas');
+        if (!canvas[0].getContext) { $("#error").show(); return false; }
+        var width = canvas.width(), height = canvas.height();
+        canvas.attr("width", width);
+        canvas.attr("height", height);
+
+        var opts = {
+            seed: { x: width / 2 - 20, color: "rgb(190, 26, 37)", scale: 3 },
+            branch: [
+                [535, 680, 570, 250, 500, 200, 30, 100, [
+                    [540, 500, 455, 417, 340, 400, 13, 100, [[450, 435, 434, 430, 394, 395, 2, 40]]],
+                    [550, 445, 600, 356, 680, 345, 12, 100, [[578, 400, 648, 409, 661, 426, 3, 80]]],
+                    [539, 281, 537, 248, 534, 217, 3, 40],
+                    [546, 397, 413, 247, 328, 244, 9, 80, [[427, 286, 383, 253, 371, 205, 2, 40], [498, 345, 435, 315, 395, 330, 4, 60]]],
+                    [546, 357, 608, 252, 678, 221, 6, 100, [[590, 293, 646, 277, 648, 271, 2, 80]]]
+                ]]
+            ],
+            bloom: { num: 700, width: 1080, height: 650 },
+            footer: { width: 1200, height: 0, speed: 10 }
+        };
+
+        var tree = new Tree(canvas[0], width, height, opts);
+        var seed = tree.seed, foot = tree.footer, hold = 1;
+
+        canvas.click(function(e) {
+            playAudio();
+            var offset = canvas.offset(), x = e.pageX - offset.left, y = e.pageY - offset.top;
+            if (seed.hover(x, y)) {
+                hold = 0; canvas.unbind("click"); canvas.unbind("mousemove"); canvas.removeClass('hand');
+            }
+        }).mousemove(function(e) {
+            var offset = canvas.offset();
+            canvas.toggleClass('hand', seed.hover(e.pageX - offset.left, e.pageY - offset.top));
+        });
+
+        var seedAnimate = eval(Jscex.compile("async", function () {
+            seed.draw(); while (hold) { $await(Jscex.Async.sleep(10)); }
+            while (seed.canScale()) { seed.scale(0.95); $await(Jscex.Async.sleep(10)); }
+            while (seed.canMove()) { seed.move(0, 2); foot.draw(); $await(Jscex.Async.sleep(10)); }
+        }));
+        var growAnimate = eval(Jscex.compile("async", function () {
+            do { tree.grow(); $await(Jscex.Async.sleep(10)); } while (tree.canGrow());
+        }));
+        var flowAnimate = eval(Jscex.compile("async", function () {
+            do { tree.flower(2); $await(Jscex.Async.sleep(10)); } while (tree.canFlower());
+        }));
+        var moveAnimate = eval(Jscex.compile("async", function () {
+            tree.snapshot("p1", 240, 0, 610, 680);
+            while (tree.move("p1", 500, 0)) { foot.draw(); $await(Jscex.Async.sleep(10)); }
+            foot.draw(); tree.snapshot("p2", 500, 0, 610, 680);
+            $await(Jscex.Async.sleep(300));
+        }));
+        var textAnimate = eval(Jscex.compile("async", function () { $("#code").show().typewriter(); }));
+        var runAsync = eval(Jscex.compile("async", function () {
+            $await(seedAnimate()); $await(growAnimate()); $await(flowAnimate()); $await(moveAnimate()); textAnimate().start();
+            // Reveal gallery after the full tree animation completes
+            setTimeout(function() {
+                var gs = document.getElementById('gallery-section');
+                gs.style.display = 'flex';
+                gs.classList.add('gallery-visible');
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(function() {
+                        gs.classList.add('gallery-fade-in');
+                    });
+                });
+            }, 800);
+        }));
+        runAsync().start();
+    })();
+    </script>
+</body>
+</html>
